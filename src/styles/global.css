@@ -26,23 +26,19 @@
   }
 }
 
-/* The pieces every research page shares, with notes' values */
+/* The pieces every research page shares, with writing's and notes' values */
 @layer components {
   /* Links in text: white, underlined in the underline grey, white on hover */
-  .prose-link,
   .intro a,
-  .entry h3 a,
-  .entry .authors a {
+  .post-list li > a {
     color: var(--text);
     text-decoration-line: underline;
     text-decoration-color: var(--underline);
     text-underline-offset: 3px;
     transition: text-decoration-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
   }
-  .prose-link:hover,
   .intro a:hover,
-  .entry h3 a:hover,
-  .entry .authors a:hover {
+  .post-list li > a:hover {
     text-decoration-color: var(--text);
   }
 
@@ -69,40 +65,40 @@
     line-height: 1.4;
   }
 
-  /* One entry in a list: a title, who, when, and a few lines on it */
-  .entry {
-    padding: 20px 0;
+  /* A list as writing lists its memos (writing.farhansadeek.com
+     src/pages/index.astro .post-list): the title with its date at the
+     right, then a few muted lines under it */
+  .post-list li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    column-gap: 1.5rem;
+    padding: 1.25rem 0;
     border-bottom: 1px solid #262626;
     color: var(--muted);
   }
-  .entry h3 {
+  .post-list li > a {
     font-weight: 600;
-    line-height: 1.4;
-    text-wrap: pretty;
   }
-  .entry p {
-    margin-top: 6px;
-    line-height: 1.55;
-  }
-  .entry .authors {
-    margin-top: 8px;
-  }
-  .entry .authors strong {
-    color: var(--text);
-    font-weight: 650;
-  }
-  .entry .meta {
+  .post-list time {
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
-  .entry .meta + p {
-    margin-top: 10px;
+  .post-list p {
+    grid-column: 1 / -1;
+    margin-top: 0.25rem;
+    line-height: 1.6;
   }
-  .entry .sep {
+  .post-list .authors strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .post-list .sep {
     margin: 0 8px;
     color: var(--underline);
   }
   /* Links that are icons (project page, paper): muted, white on hover */
-  .entry .icon-link {
+  .post-list .icon-link {
     display: inline-flex;
     vertical-align: -4px;
     padding: 2px;
@@ -111,11 +107,25 @@
     color: var(--muted);
     transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
   }
-  .entry .icon-link + .icon-link {
+  .post-list .icon-link + .icon-link {
     margin-left: 8px;
   }
-  .entry .icon-link:hover,
-  .entry .icon-link:focus-visible {
+  .post-list .icon-link:hover,
+  .post-list .icon-link:focus-visible {
     color: var(--text);
+  }
+  /* Phones: one line each, the title with its date at the right, and no
+     rule between them, as on writing */
+  @media (max-width: 639px) {
+    .post-list li {
+      padding: 0.75rem 0;
+      border-bottom: 0;
+    }
+    .post-list li:first-child {
+      padding-top: 1.25rem;
+    }
+    .post-list p {
+      display: none;
+    }
   }
 }

@@ -34,7 +34,7 @@ const readings: {
 ];
 ---
 
-<Page title="Farhan Sadeek · Papers I've read" page="reading" current="reading">
+<Page title="Reading | Farhan's Research" page="reading" current="reading">
   <h1 class="sr-only">Papers I've read</h1>
   <header class="intro">
     <p>Papers I found interesting, with my notes on each.</p>
@@ -42,26 +42,28 @@ const readings: {
 
   <section aria-labelledby="reading-heading">
     <h2 id="reading-heading" class="section-label">reading</h2>
-    {
-      readings.map((paper) => (
-        <article class="entry reading" id={paper.id}>
-          <h3>
+    <ol class="post-list">
+      {
+        readings.map((paper) => (
+          <li class="reading" id={paper.id}>
             <a href={paper.href}>{paper.title}</a>
-          </h3>
-          <p class="authors">{paper.authors}</p>
-          <p class="meta">
-            {paper.venue}
-            <span class="sep" aria-hidden="true">·</span>
-            <a class="icon-link" href={paper.href} aria-label="Paper" title="Paper" set:html={file} />
-          </p>
-          {paper.notes.length > 0 && (
-            <div class="reading-notes">
-              {paper.notes.map((note) => <p>{note}</p>)}
-            </div>
-          )}
-        </article>
-      ))
-    }
+            <span class="year">{paper.venue.match(/\d{4}/)?.[0]}</span>
+            <p>
+              {paper.authors}
+              <span class="sep" aria-hidden="true">·</span>
+              {paper.venue}
+              <span class="sep" aria-hidden="true">·</span>
+              <a class="icon-link" href={paper.href} aria-label="Paper" title="Paper" set:html={file} />
+            </p>
+            {paper.notes.length > 0 && (
+              <div class="reading-notes">
+                {paper.notes.map((note) => <p>{note}</p>)}
+              </div>
+            )}
+          </li>
+        ))
+      }
+    </ol>
   </section>
 </Page>
 
@@ -70,15 +72,24 @@ const readings: {
   .reading {
     scroll-margin-top: 24px;
   }
-  .reading:target h3 a {
+  .reading:target > a {
     text-decoration-color: var(--text);
+  }
+  .year {
+    font-variant-numeric: tabular-nums;
   }
   /* My comments: set off by a rule so they read as my voice */
   .reading-notes {
+    grid-column: 1 / -1;
     margin-top: 14px;
     padding-left: 16px;
     border-left: 2px solid #262626;
     color: var(--text);
+  }
+  @media (max-width: 639px) {
+    .reading-notes {
+      display: none;
+    }
   }
   .reading-notes p + p {
     margin-top: 10px;
