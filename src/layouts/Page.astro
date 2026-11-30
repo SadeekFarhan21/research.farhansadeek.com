@@ -12,6 +12,7 @@ interface Props {
   current: "papers" | "reading";
 }
 const { title, description, page, current } = Astro.props;
+const year = new Date().getFullYear();
 ---
 
 <Base title={title} description={description} page={page}>
@@ -23,6 +24,17 @@ const { title, description, page, current } = Astro.props;
       <slot />
     </div>
   </main>
+
+  {/* The same footer as notes, on the family frame */}
+  <footer class="mt-auto">
+    <div
+      class="mx-auto pt-6 pb-8 sm:py-8 text-neutral-600 dark:text-neutral-400"
+      style="max-width: var(--page-max, 48rem); padding-inline: var(--page-pad, 24px)"
+    >
+      <span>&copy; {year} Farhan Sadeek</span>
+      <p class="mt-2">Built with Astro &amp; Tailwind CSS</p>
+    </div>
+  </footer>
 </Base>
 
 <style>
