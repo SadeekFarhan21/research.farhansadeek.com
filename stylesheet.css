@@ -203,7 +203,7 @@ h1 {
 
 /* Papers */
 .papers {
-  margin-top: 56px;
+  margin-top: 48px;
 }
 
 h2 {
@@ -218,7 +218,7 @@ h2 {
   grid-template-columns: 168px minmax(0, 1fr);
   gap: 24px;
   align-items: start;
-  padding: 24px 0;
+  padding: 20px 0;
   border-top: 1px solid var(--border);
 }
 
@@ -258,7 +258,7 @@ h2 {
 
 .paper p {
   margin-top: 6px;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.55;
 }
 
@@ -300,11 +300,11 @@ h2 {
 }
 
 .reading-list {
-  margin-top: 40px;
+  margin-top: 48px;
 }
 
 .reading {
-  padding: 24px 0;
+  padding: 20px 0;
   border-top: 1px solid var(--border);
   /* Clear the page top when jumping to /papers/#id */
   scroll-margin-top: 24px;
@@ -320,7 +320,7 @@ h2 {
 
 .reading p {
   margin-top: 6px;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.55;
 }
 
