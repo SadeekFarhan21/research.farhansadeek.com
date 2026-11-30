@@ -3,7 +3,7 @@
 // notes and writing. On phones site-wheel.js reads [data-site-pages] and
 // makes it the second dial in the bar.
 interface Props {
-  current: "papers" | "reading";
+  current?: "papers" | "reading";
 }
 const { current } = Astro.props;
 const pages = [
