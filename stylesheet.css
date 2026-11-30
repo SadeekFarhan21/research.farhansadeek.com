@@ -161,7 +161,7 @@ h1 {
 
 .intro p {
   margin-top: 18px;
-  line-height: 1.55;
+  line-height: 1.6;
   text-wrap: pretty;
 }
 
@@ -251,7 +251,7 @@ h2 {
 
 .paper h3 {
   font-size: 16px;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.4;
   text-wrap: pretty;
 }
@@ -266,7 +266,9 @@ h2 {
   margin-top: 8px;
 }
 
-.paper .meta {
+.paper .meta,
+.reading .meta {
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -294,7 +296,7 @@ h2 {
 
 .reading-intro p {
   margin-top: 16px;
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 .reading-list {
@@ -311,7 +313,7 @@ h2 {
 .reading h2 {
   color: var(--text);
   font-size: 16px;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.4;
   text-wrap: pretty;
 }
