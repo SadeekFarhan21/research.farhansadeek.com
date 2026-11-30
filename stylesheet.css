@@ -1,3 +1,7 @@
+/* research.farhansadeek.com — the farhansadeek.com theme: near-black ground,
+   Quicksand, muted body text with bright underlined links. Tokens match
+   src/layouts/MinimalLayout.astro in the farhansadeek.com repo. */
+
 @font-face {
   font-family: 'Quicksand';
   font-style: normal;
@@ -6,142 +10,364 @@
   src: url('fonts/Quicksand-Variable.woff2') format('woff2');
 }
 
-a {
-  color: #1772d0;
-  text-decoration: none;
+:root {
+  --font-sans: 'Quicksand', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Azeret Mono', 'SFMono-Regular', 'SF Mono', ui-monospace, monospace;
+  --bg: #0a0a0a;
+  --text: #f5f5f5;
+  --muted: #a3a3a3;
+  --underline: #404040;
+  --surface: #141414;
+  --border: #262626;
+  --selection: rgb(255 255 255 / 0.1);
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  color-scheme: dark;
 }
 
-a:focus,
-a:hover {
-  color: #f09228;
-  text-decoration: none;
+*,
+::before,
+::after {
+  box-sizing: border-box;
 }
 
-body,
-td,
-th,
-tr,
-p,
-a {
-  font-family: 'Quicksand', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 15px;
-  font-weight: 500;
+html {
+  background: var(--bg);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-strong {
-  font-family: 'Quicksand', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 15px;
-  font-weight: 650;
-}
-
-h2 {
+body {
   margin: 0;
-  font-weight: 600;
-  font-family: 'Quicksand', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 23px;
+  background: var(--bg);
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 550;
 }
 
-.papertitle {
-  font-family: 'Quicksand', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 15px;
-  font-weight: 650;
+::selection {
+  background: var(--selection);
 }
 
-.name {
-  padding-top: 20px;
+h1,
+h2,
+h3,
+p {
   margin: 0;
-  font-family: 'Quicksand', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 37px;
-  font-weight: 600;
-}
-
-.mobile-label {
-  display: none;
-}
-
-.one {
-  width: 160px;
-  height: 160px;
-  position: relative;
-}
-
-.two {
-  width: 160px;
-  height: 160px;
-  position: absolute;
-  transition: opacity .2s ease-in-out;
-  -moz-transition: opacity .2s ease-in-out;
-  -webkit-transition: opacity .2s ease-in-out;
-}
-
-.fade {
-  transition: opacity .2s ease-in-out;
-  -moz-transition: opacity .2s ease-in-out;
-  -webkit-transition: opacity .2s ease-in-out;
-}
-
-span.highlight {
-  background-color: #ffffd0;
-}
-
-.colored-box {
-    color: black;
-    padding: 20px;
-    display: inline-block;
-    border-radius: 10px;
 }
 
 img {
   max-width: 100%;
 }
 
+a {
+  color: var(--text);
+  text-decoration-line: underline;
+  text-decoration-color: var(--underline);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms var(--ease);
+}
+
+a:hover {
+  text-decoration-color: var(--text);
+}
+
+:focus-visible {
+  outline: 1px solid var(--muted);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+strong {
+  color: var(--text);
+  font-weight: 650;
+}
+
+/* The bar linking every farhansadeek.com site */
+.family {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  /* Same width and side padding as .page, so the bar's ends line up with
+     the text column below it */
+  max-width: calc(700px + 56px);
+  margin: 0 auto;
+  padding: 18px 28px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.family a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 150ms var(--ease);
+}
+
+.family a:hover,
+.family a[aria-current='page'] {
+  color: var(--text);
+}
+
+.family-crumb {
+  white-space: nowrap;
+}
+
+.family-crumb span[aria-hidden] {
+  margin: 0 4px;
+  color: var(--underline);
+}
+
+.family-here {
+  color: var(--text);
+}
+
+.family-sites {
+  display: flex;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Page: one text column */
+.page {
+  max-width: calc(700px + 56px);
+  margin: 0 auto;
+  padding: 0 28px 64px;
+}
+
+main {
+  min-width: 0;
+}
+
+.intro {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding-top: 40px;
+}
+
+h1 {
+  color: var(--text);
+  font-size: min(43.75px, 8.5vw);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
+.intro p {
+  margin-top: 18px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.intro h1 + p {
+  margin-top: 16px;
+}
+
+.portrait {
+  flex: none;
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.sep {
+  margin: 0 8px;
+  color: var(--underline);
+}
+
+.mobile-label {
+  display: none;
+}
+
+/* Papers */
+.papers {
+  margin-top: 56px;
+}
+
+h2 {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 20px;
+}
+
+.paper {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+}
+
+.papers h2 + .paper {
+  margin-top: 12px;
+}
+
+/* The figures are dark-mode versions drawn on the surface colour
+   (images/pcn-dark.svg, images/snr-dark.png), so the card matches them */
+.paper-figure {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  transition: border-color 150ms var(--ease);
+}
+
+.paper-figure:hover {
+  border-color: var(--underline);
+}
+
+.paper-figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  padding: 8px;
+}
+
+.paper h3 {
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.paper p {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.paper .authors {
+  margin-top: 8px;
+}
+
+.paper .meta {
+  font-variant-numeric: tabular-nums;
+}
+
+.paper .meta + p {
+  margin-top: 10px;
+}
+
+/* Home page pointer to /papers/ */
+.reading-link {
+  margin-top: 40px;
+}
+
+.reading-link p {
+  margin-top: 12px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* /papers/: papers I've read, each with my notes */
+.reading-intro {
+  padding-top: 40px;
+}
+
+.reading-intro p {
+  margin-top: 16px;
+  line-height: 1.55;
+}
+
+.reading-list {
+  margin-top: 40px;
+}
+
+.reading {
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  /* Clear the page top when jumping to /papers/#id */
+  scroll-margin-top: 24px;
+}
+
+.reading h2 {
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.reading p {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.reading .authors {
+  margin-top: 8px;
+}
+
+.reading .meta {
+  font-variant-numeric: tabular-nums;
+}
+
+.reading:target h2 a {
+  text-decoration-color: var(--text);
+}
+
+/* My comments: set off by a rule so they read as my voice, not the abstract */
+.reading-notes {
+  margin-top: 14px;
+  padding-left: 16px;
+  border-left: 2px solid var(--border);
+  color: var(--text);
+}
+
+.reading-notes:not(:has(*)) {
+  display: none;
+}
+
+.reading-notes p:first-child {
+  margin-top: 0;
+}
+
+.reading-notes p + p {
+  margin-top: 10px;
+}
+
+/* Computers: the same centred column, with a little more room at the end.
+   The homepage is wider only because it carries a picture beside its text;
+   with nothing beside it, this column stays at reading width */
+@media (min-width: 1024px) {
+  .page {
+    padding-bottom: 72px;
+  }
+}
+
 @media (max-width: 640px) {
-  body {
-    margin: 0;
-  }
-
-  body,
-  td,
-  th,
-  tr,
-  p,
-  a {
-    font-size: 15px;
-    font-weight: 450;
-  }
-
-  strong {
-    font-size: 15px;
-    font-weight: 600;
-  }
-
-  main {
-    width: 100% !important;
-  }
-
-  main > section:first-child {
-    flex-direction: column-reverse;
-    align-items: stretch !important;
-    gap: 16px !important;
-    padding: 28px 20px 16px !important;
-  }
-
-  main > section:first-child > img {
+  .family-sites {
     display: none;
   }
 
-  main > section:first-child > div {
-    width: 100%;
+  .family {
+    padding: 16px 28px;
   }
 
-  .name {
-    font-size: 32px;
-    font-weight: 550;
+  .intro,
+  .reading-intro {
+    padding-top: 24px;
+  }
+
+  .portrait {
+    display: none;
   }
 
   .desktop-label,
-  .openreview-link,
-  .openreview-separator {
+  .openreview {
     display: none;
   }
 
@@ -149,40 +375,16 @@ img {
     display: inline;
   }
 
-  h2 {
-    font-size: 23px;
-    font-weight: 550;
+  .papers {
+    margin-top: 40px;
   }
 
-  .papertitle {
-    font-size: 15px;
-    font-weight: 600;
+  .paper {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
   }
 
-  main > section:nth-child(2) {
-    padding: 16px 20px !important;
-  }
-
-  main > section:nth-child(2) table,
-  main > section:nth-child(2) tbody,
-  main > section:nth-child(2) tr,
-  main > section:nth-child(2) td {
-    display: block;
-    width: 100% !important;
-    box-sizing: border-box;
-  }
-
-  main > section:nth-child(2) td:first-child {
-    padding: 12px 0 4px !important;
-  }
-
-  main > section:nth-child(2) td:first-child img {
-    display: block;
-    width: 70% !important;
-    margin: 0 auto;
-  }
-
-  main > section:nth-child(2) td:last-child {
-    padding: 8px 0 20px !important;
+  .paper-figure {
+    max-width: 240px;
   }
 }

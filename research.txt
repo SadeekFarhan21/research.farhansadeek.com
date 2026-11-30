@@ -42,3 +42,10 @@ Unfolded Recovery
   The joint inverse-problem pipeline combines illumination normalization and
   sparse image compression, outperforming sequential recovery by up to 4.7 dB
   on textured scenes.
+
+
+READING
+=======
+
+My notes on papers I've read and found interesting:
+https://research.farhansadeek.com/papers/

@@ -1,0 +1,12 @@
+{
+  "name": "research-farhansadeek-com",
+  "private": true,
+  "packageManager": "pnpm@10.14.0",
+  "scripts": {
+    "dev": "serve . --listen tcp://127.0.0.1:8000",
+    "start": "pnpm dev"
+  },
+  "devDependencies": {
+    "serve": "^14.2.8"
+  }
+}
