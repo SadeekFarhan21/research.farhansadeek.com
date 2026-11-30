@@ -451,7 +451,7 @@ h2 {
   }
 
   .papers {
-    margin-top: 40px;
+    margin-top: 48px;
   }
 
   .paper {
@@ -489,4 +489,14 @@ h2 {
 .meta .icon-link:hover,
 .meta .icon-link:focus-visible {
   color: var(--text);
+}
+
+/* Phones: the same 20px side margin on every family subsite */
+@media (max-width: 639px) {
+  .family {
+    padding-inline: 20px;
+  }
+  .page {
+    padding-inline: 20px;
+  }
 }
