@@ -4,3 +4,5 @@ node_modules/
 .playwright-mcp/
 .vercel
 .env*
+dist/
+.astro/

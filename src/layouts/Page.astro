@@ -1,0 +1,55 @@
+---
+// A page of the site: the family frame, the pages column and the text
+// column, with notes' spacing (academic.farhansadeek.com src/pages/index.astro)
+import Base from "./Base.astro";
+import PagesNav from "../components/PagesNav.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Named in the bar's crumb after the site */
+  page?: string;
+  current: "papers" | "reading";
+}
+const { title, description, page, current } = Astro.props;
+---
+
+<Base title={title} description={description} page={page}>
+  <main class="home flex-1 mx-auto w-full pt-6 pb-20 md:pt-10">
+    <PagesNav current={current} />
+    {/* One block for the text, so the pages column's height never stretches
+        the rows between the intro and the sections */}
+    <div class="page-text">
+      <slot />
+    </div>
+  </main>
+</Base>
+
+<style>
+  /* Left edges line up with the sibling bar: both read --page-max */
+  .home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: var(--page-max, 48rem);
+    padding-inline: var(--page-pad, 24px);
+  }
+  .home > :global(*) {
+    grid-column: 1;
+  }
+  @media (min-width: 1024px) {
+    .home {
+      grid-template-columns: 144px minmax(0, 840px);
+      column-gap: 40px;
+    }
+    .home > :global(*) {
+      grid-column: 2;
+    }
+    .home > :global(.pages-nav) {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .page-text {
+      grid-row: 1;
+    }
+  }
+</style>

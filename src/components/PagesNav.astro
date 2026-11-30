@@ -1,0 +1,62 @@
+---
+// This site's own pages, in a column left of the text on computers, as on
+// notes and writing. On phones site-wheel.js reads [data-site-pages] and
+// makes it the second dial in the bar.
+interface Props {
+  current: "papers" | "reading";
+}
+const { current } = Astro.props;
+const pages = [
+  { id: "papers", label: "Papers", href: "/" },
+  { id: "reading", label: "Reading", href: "/papers/" },
+];
+---
+
+<nav class="pages-nav" aria-label="Pages" data-site-pages>
+  <p class="pages-label">pages</p>
+  <ul>
+    {
+      pages.map((page) => (
+        <li>
+          <a href={page.href} aria-current={page.id === current ? "page" : undefined}>
+            {page.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  /* Computers only, the same rules as notes' sections column */
+  .pages-nav {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .pages-nav {
+      display: block;
+      position: sticky;
+      top: 24px;
+      align-self: start;
+      font-size: var(--type-size);
+      line-height: 1.6;
+    }
+    .pages-label {
+      margin-bottom: 8px;
+      font-size: var(--type-size);
+      color: var(--muted);
+      opacity: 0.75;
+    }
+    li + li {
+      margin-top: 4px;
+    }
+    a {
+      color: var(--muted);
+      transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    a:hover,
+    a[aria-current="page"] {
+      color: var(--text);
+    }
+  }
+</style>

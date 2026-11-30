@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* One text size per device: everything on a page reads at this size
+     (the family name heading is the only exception). Phones are smaller,
+     so they get their own size; computers share the other. */
+  :root {
+    --type-size: 14px;
+  }
+  @media (min-width: 640px) {
+    :root {
+      --type-size: 16px;
+    }
+  }
+  body {
+    font-size: var(--type-size);
+  }
+
+  html {
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+/* The pieces every research page shares, with notes' values */
+@layer components {
+  /* Links in text: white, underlined in the underline grey, white on hover */
+  .prose-link,
+  .intro a,
+  .entry h3 a,
+  .entry .authors a {
+    color: var(--text);
+    text-decoration-line: underline;
+    text-decoration-color: var(--underline);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .prose-link:hover,
+  .intro a:hover,
+  .entry h3 a:hover,
+  .entry .authors a:hover {
+    text-decoration-color: var(--text);
+  }
+
+  /* The page's intro: muted text at the one size */
+  .intro {
+    margin-bottom: 48px;
+    color: var(--muted);
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  /* A section's name over a rule, as on notes and writing: a step above
+     the text size, 600, white */
+  .section-label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #262626;
+    color: var(--text);
+    font-size: calc(var(--type-size) + 2px);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  /* One entry in a list: a title, who, when, and a few lines on it */
+  .entry {
+    padding: 20px 0;
+    border-bottom: 1px solid #262626;
+    color: var(--muted);
+  }
+  .entry h3 {
+    font-weight: 600;
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+  .entry p {
+    margin-top: 6px;
+    line-height: 1.55;
+  }
+  .entry .authors {
+    margin-top: 8px;
+  }
+  .entry .authors strong {
+    color: var(--text);
+    font-weight: 650;
+  }
+  .entry .meta {
+    font-variant-numeric: tabular-nums;
+  }
+  .entry .meta + p {
+    margin-top: 10px;
+  }
+  .entry .sep {
+    margin: 0 8px;
+    color: var(--underline);
+  }
+  /* Links that are icons (project page, paper): muted, white on hover */
+  .entry .icon-link {
+    display: inline-flex;
+    vertical-align: -4px;
+    padding: 2px;
+    margin: -2px;
+    border-radius: 4px;
+    color: var(--muted);
+    transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .entry .icon-link + .icon-link {
+    margin-left: 8px;
+  }
+  .entry .icon-link:hover,
+  .entry .icon-link:focus-visible {
+    color: var(--text);
+  }
+}

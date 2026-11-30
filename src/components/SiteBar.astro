@@ -1,0 +1,128 @@
+---
+// The bar every farhansadeek.com site shares: a crumb home on the left, the
+// sibling sites on the right with this one lit.
+const sites = [
+  { label: "research", href: "https://research.farhansadeek.com" },
+  { label: "projects", href: "https://projects.farhansadeek.com" },
+  { label: "writing", href: "https://writing.farhansadeek.com" },
+  { label: "notes", href: "https://academic.farhansadeek.com" },
+  // A separate app: always a new tab
+  { label: "photos", href: "https://photos.farhansadeek.com", newTab: true },
+];
+const current = "research";
+
+interface Props {
+  /** A page below the site, named in the crumb after it (research / papers) */
+  page?: string;
+}
+const { page } = Astro.props;
+---
+
+<nav class="site-bar" aria-label="Farhan Sadeek's sites">
+  <div class="site-bar-inner">
+    <p class="crumb">
+      <a href="https://www.farhansadeek.com">farhan sadeek</a>
+      <span aria-hidden="true">/</span>
+      {
+        page ? (
+          <>
+            <a href="/">{current}</a>
+            <span aria-hidden="true">/</span>
+            <span class="here">{page}</span>
+          </>
+        ) : (
+          <a href="/" aria-current="page" class="here">{current}</a>
+        )
+      }
+    </p>
+    <ul>
+      {
+        sites.map((site) => (
+          <li>
+            <a
+              href={site.href}
+              aria-current={site.label === current ? "page" : undefined}
+              target={site.newTab ? "_blank" : undefined}
+              rel={site.newTab ? "noopener" : undefined}
+            >
+              {site.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</nav>
+
+<style>
+  .site-bar {
+    font-size: var(--type-size);
+    font-weight: 550;
+    line-height: 20px;
+    color: var(--muted);
+  }
+
+  .site-bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    width: 100%;
+    max-width: var(--page-max, 48rem);
+    margin: 0 auto;
+    /* Room above the bar, then the bar's own line */
+    padding: 28px var(--page-pad, 24px) 18px;
+  }
+
+  .crumb {
+    display: flex;
+    gap: 8px;
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  ul {
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  a:hover,
+  a[aria-current="page"],
+  .here {
+    color: var(--text);
+  }
+
+  /* Touch screens: a 44px-tall target around the 14px labels */
+  @media (pointer: coarse) {
+    a {
+      position: relative;
+    }
+
+    a::after {
+      content: "";
+      position: absolute;
+      inset: -14px -6px;
+    }
+  }
+
+  /* Phones keep the crumb; the sibling list would crowd it */
+  @media (max-width: 639px) {
+    ul {
+      display: none;
+    }
+  }
+  /* With the phone dials (site-wheel.js) the bar itself carries the
+     padding, as on every family subsite */
+  :global(html.site-wheel-on) .site-bar-inner {
+    padding-block: 0;
+  }
+</style>

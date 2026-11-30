@@ -1,0 +1,113 @@
+---
+import "../styles/fonts.css";
+import "../styles/global.css";
+import Analytics from "@vercel/analytics/astro";
+import SpeedInsights from "@vercel/speed-insights/astro";
+import SiteBar from "../components/SiteBar.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** A page below the site, named in the bar's crumb */
+  page?: string;
+}
+
+const props = Astro.props ?? {};
+const title = props.title ?? "Farhan Sadeek · Research";
+const description =
+  props.description ??
+  "Research by Farhan Sadeek, an undergraduate at Columbia studying computer science, statistics, and applied physics.";
+const url = new URL(Astro.url.pathname, "https://research.farhansadeek.com").href;
+---
+
+<!doctype html>
+<!-- Dark only, like farhansadeek.com: the `dark` class is fixed, not toggled -->
+<html lang="en" class="dark antialiased">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Farhan Sadeek" />
+    <meta property="og:image" content="https://farhansadeek.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Farhan Sadeek beside an ASCII render of Everest" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/quicksand-v37-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <Analytics />
+    <SpeedInsights />
+    <!-- Hover previews for links, shared by every farhansadeek.com site -->
+    <script src="https://www.farhansadeek.com/link-preview.js" data-scope="main" defer is:inline></script>
+    <script src="https://www.farhansadeek.com/site-wheel.js" defer is:inline></script>
+    <style is:global>
+      /* The farhansadeek.com palette */
+      :root {
+        --font-sans: "Quicksand", system-ui, -apple-system, sans-serif;
+        --font-mono: "Azeret Mono", "SFMono-Regular", "SF Mono", ui-monospace, monospace;
+        --bg: #0a0a0a;
+        --text: #f5f5f5;
+        --muted: #a3a3a3;
+        --underline: #404040;
+        /* The family frame, shared by every farhansadeek.com site: the
+           homepage's own page width and side padding */
+        --page-max: 1440px;
+        /* Phones: the same 20px side margin on every family subsite */
+        --page-pad: 20px;
+        color-scheme: dark;
+        font-family: var(--font-sans);
+      }
+      @media (min-width: 1024px) {
+        :root {
+          /* The frame every family subsite shares: 28px sides */
+          --page-pad: 28px;
+          /* Computers: the homepage is 1440px wide only for the picture
+             beside its text. These pages hold a 144px sections column
+             and the 840px text column, so the frame (and the bar) is
+             sized to those plus padding and centres */
+          --page-max: calc(144px + 40px + 840px + 2 * var(--page-pad));
+        }
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-sans);
+        font-weight: 550;
+      }
+      ::selection {
+        background: rgb(255 255 255 / 0.1);
+      }
+      /* In-page links (the left column) glide instead of jumping, unless
+         the reader has asked for less motion */
+      @media (prefers-reduced-motion: no-preference) {
+        html {
+          scroll-behavior: smooth;
+        }
+      }
+      code,
+      pre,
+      kbd,
+      samp,
+      .font-mono {
+        font-family: var(--font-mono);
+      }
+      /* One focus ring for every control */
+      :focus-visible {
+        outline: 1px solid var(--muted);
+        outline-offset: 4px;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <SiteBar page={props.page} />
+    <slot />
+  </body>
+</html>
