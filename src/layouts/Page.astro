@@ -16,7 +16,7 @@ const { title, description, page, current } = Astro.props;
 ---
 
 <Base title={title} description={description} page={page}>
-  <main class="home flex-1 mx-auto w-full pt-6 pb-20 md:pt-10">
+  <main id="main-content" tabindex="-1" class="home flex-1 mx-auto w-full pt-6 pb-20 md:pt-10">
     <PagesNav current={current} />
     {/* One block for the text, so the pages column's height never stretches
         the rows between the intro and the sections */}

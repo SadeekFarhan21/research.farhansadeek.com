@@ -111,6 +111,15 @@ const url = new URL(Astro.url.pathname, "https://research.farhansadeek.com").hre
     </style>
   </head>
   <body class="min-h-screen flex flex-col">
+    {/* A keyboard's first stop: straight past the bar to the page, as on
+        projects and writing */}
+    <a
+      id="skip-to-content"
+      href="#main-content"
+      class="absolute left-4 -top-full z-50 rounded px-3 py-2 bg-[#0a0a0a] text-neutral-100 focus:top-4"
+    >
+      Skip to content
+    </a>
     <SiteBar page={props.page} />
     <slot />
   </body>
