@@ -500,3 +500,41 @@ h2 {
     padding-inline: 20px;
   }
 }
+
+/* ------------------------------------------------- one text size */
+/* As on the notes, writing and projects sites: one text size per device,
+   14px on phones and 16px from 640px. The bar, the left column, the intro,
+   paper titles, abstracts, notes and dates all read at it; a section's name
+   is a step above (+2px, 600, white). */
+:root {
+  --type-size: 14px;
+}
+@media (min-width: 640px) {
+  :root {
+    --type-size: 16px;
+  }
+}
+body,
+.family,
+.pages-nav,
+.pages-nav .pages-label,
+.intro p,
+.reading-intro p,
+.paper h3,
+.paper p,
+.paper .meta,
+.reading h2,
+.reading p,
+.reading .meta,
+.reading-link p {
+  font-size: var(--type-size);
+}
+/* The left column's label reads like writing's: the text size, muted */
+.pages-nav .pages-label {
+  opacity: 0.75;
+}
+#papers-heading {
+  color: var(--text);
+  font-size: calc(var(--type-size) + 2px);
+  font-weight: 600;
+}

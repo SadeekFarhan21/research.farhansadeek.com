@@ -175,3 +175,17 @@ body .family a[aria-current='page'],
     display: none;
   }
 }
+
+/* One text size, as on every family site: the bar reads 14px on phones and
+   16px from 640px */
+@media (min-width: 640px) {
+  .family {
+    font-size: 16px;
+  }
+}
+/* The project pages' own stylesheets size p and a: the bar's crumb and
+   links follow the bar instead */
+body .family p,
+body .family a {
+  font-size: inherit;
+}
