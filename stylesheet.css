@@ -179,7 +179,8 @@ h1 {
   white-space: nowrap;
 }
 
-.intro .visually-hidden + p {
+.intro .visually-hidden + p,
+.reading-intro .visually-hidden + p {
   margin-top: 0;
 }
 
@@ -359,6 +360,64 @@ h2 {
 @media (min-width: 1024px) {
   .page {
     padding-bottom: 72px;
+  }
+}
+
+/* This site's own pages, in a column left of the text on computers, like
+   writing's sidebar; the bar above links the other sites. The bar widens
+   with the page so its crumb lines up with the column. */
+.pages-nav {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .family,
+  .page {
+    max-width: calc(144px + 40px + 840px + 56px);
+  }
+
+  .page {
+    display: grid;
+    grid-template-columns: 144px minmax(0, 840px);
+    column-gap: 40px;
+  }
+
+  .pages-nav {
+    display: block;
+    position: sticky;
+    top: 24px;
+    align-self: start;
+    padding-top: 40px;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .pages-label {
+    margin: 0 0 8px;
+    font-size: 13px;
+    color: var(--muted);
+    opacity: 0.75;
+  }
+
+  .pages-nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pages-nav li + li {
+    margin-top: 4px;
+  }
+
+  .pages-nav a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 150ms var(--ease);
+  }
+
+  .pages-nav a:hover,
+  .pages-nav a[aria-current='page'] {
+    color: var(--text);
   }
 }
 
