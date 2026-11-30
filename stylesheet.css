@@ -471,3 +471,22 @@ h2 {
     scroll-behavior: smooth;
   }
 }
+
+/* Links that are icons (project page, paper): muted, white on hover */
+.meta .icon-link {
+  display: inline-flex;
+  vertical-align: -4px;
+  padding: 2px;
+  margin: -2px;
+  border-radius: 4px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 150ms var(--ease);
+}
+.meta .icon-link + .icon-link {
+  margin-left: 8px;
+}
+.meta .icon-link:hover,
+.meta .icon-link:focus-visible {
+  color: var(--text);
+}
