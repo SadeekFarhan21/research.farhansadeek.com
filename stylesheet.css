@@ -169,6 +169,20 @@ h1 {
   margin-top: 16px;
 }
 
+/* Named for screen readers; the site bar already shows the page */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.intro .visually-hidden + p {
+  margin-top: 0;
+}
+
 .portrait {
   flex: none;
   width: 180px;
