@@ -93,7 +93,7 @@ strong {
   gap: 24px;
   /* Same width and side padding as .page, so the bar's ends line up with
      the text column below it */
-  max-width: calc(700px + 56px);
+  max-width: calc(840px + 56px);
   margin: 0 auto;
   padding: 18px 28px;
   font-size: 14px;
@@ -134,7 +134,7 @@ strong {
 
 /* Page: one text column */
 .page {
-  max-width: calc(700px + 56px);
+  max-width: calc(840px + 56px);
   margin: 0 auto;
   padding: 0 28px 64px;
 }
