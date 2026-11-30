@@ -12,11 +12,6 @@
       "permanent": true
     },
     {
-      "source": "/papers/",
-      "destination": "https://www.farhansadeek.com/research/papers/",
-      "permanent": true
-    },
-    {
       "source": "/papers/:path*",
       "destination": "https://www.farhansadeek.com/research/papers/",
       "permanent": true
