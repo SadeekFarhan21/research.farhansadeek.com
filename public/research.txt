@@ -25,7 +25,7 @@ Link Prediction
   Authors:      Farhan Sadeek, Sie Hendrata Dharmawan, and Peter Chin
   Published:    May 22, 2026
   Project page: https://pcn.farhansadeek.com/
-  Paper:        https://openreview.net/pdf?id=n9ORNG6Ay8
+  Paper:        https://www.alphaxiv.org/abs/2611.path-complex-cellular-message-passing
 
   We introduce position-aware learnable initialization for path-complex cells
   and a unified path-cellular complex for link prediction, combining path- and

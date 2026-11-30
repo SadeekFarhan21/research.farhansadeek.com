@@ -9,7 +9,7 @@ const papers = [
   {
     title: "Learnable Path-Complex Features and Unified Path–Cellular Message Passing for Link Prediction",
     href: "https://pcn.farhansadeek.com/",
-    pdf: "https://openreview.net/pdf?id=n9ORNG6Ay8",
+    paper: "https://www.alphaxiv.org/abs/2611.path-complex-cellular-message-passing",
     figure: { src: "/images/pcn-dark.svg", alt: "Diagram of path-complex cells used for link prediction" },
     coauthors: "Sie Hendrata Dharmawan, and Peter Chin",
     published: "May 22, 2026",
@@ -19,7 +19,7 @@ const papers = [
   {
     title: "Simultaneous Illumination Normalization and Sparse Image Compression via Unfolded Recovery",
     href: "https://snr.farhansadeek.com/",
-    pdf: "https://openreview.net/pdf?id=KTNxm4pCZg",
+    paper: "https://openreview.net/pdf?id=KTNxm4pCZg",
     figure: { src: "/images/snr-dark.png", alt: "Grid of image patches recovered by the joint normalization and compression pipeline" },
     coauthors: "",
     published: "May 24, 2026",
@@ -61,7 +61,7 @@ const papers = [
               Published {paper.published}
               <span class="sep" aria-hidden="true">·</span>
               <a class="icon-link" href={paper.href} aria-label="Project page" title="Project page" set:html={globe} />
-              <a class="icon-link" href={paper.pdf} aria-label="Paper (PDF)" title="Paper" set:html={file} />
+              <a class="icon-link" href={paper.paper} aria-label="Paper" title="Paper" set:html={file} />
             </p>
             <p>{paper.summary}</p>
           </div>

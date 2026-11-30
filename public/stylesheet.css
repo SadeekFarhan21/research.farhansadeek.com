@@ -1,0 +1,540 @@
+/* research.farhansadeek.com — the farhansadeek.com theme: near-black ground,
+   Quicksand, muted body text with bright underlined links. Tokens match
+   src/layouts/MinimalLayout.astro in the farhansadeek.com repo. */
+
+@font-face {
+  font-family: 'Quicksand';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('fonts/Quicksand-Variable.woff2') format('woff2');
+}
+
+:root {
+  --font-sans: 'Quicksand', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Azeret Mono', 'SFMono-Regular', 'SF Mono', ui-monospace, monospace;
+  --bg: #0a0a0a;
+  --text: #f5f5f5;
+  --muted: #a3a3a3;
+  --underline: #404040;
+  --surface: #141414;
+  --border: #262626;
+  --selection: rgb(255 255 255 / 0.1);
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  color-scheme: dark;
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 550;
+}
+
+::selection {
+  background: var(--selection);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  color: var(--text);
+  text-decoration-line: underline;
+  text-decoration-color: var(--underline);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms var(--ease);
+}
+
+a:hover {
+  text-decoration-color: var(--text);
+}
+
+:focus-visible {
+  outline: 1px solid var(--muted);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+strong {
+  color: var(--text);
+  font-weight: 650;
+}
+
+/* The bar linking every farhansadeek.com site */
+.family {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  /* Same width and side padding as .page, so the bar's ends line up with
+     the text column below it */
+  max-width: calc(840px + 56px);
+  margin: 0 auto;
+  padding: 18px 28px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.family a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 150ms var(--ease);
+}
+
+.family a:hover,
+.family a[aria-current='page'] {
+  color: var(--text);
+}
+
+.family-crumb {
+  white-space: nowrap;
+}
+
+.family-crumb span[aria-hidden] {
+  margin: 0 4px;
+  color: var(--underline);
+}
+
+.family-here {
+  color: var(--text);
+}
+
+.family-sites {
+  display: flex;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Page: one text column */
+.page {
+  max-width: calc(840px + 56px);
+  margin: 0 auto;
+  padding: 0 28px 64px;
+}
+
+main {
+  min-width: 0;
+}
+
+.intro {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding-top: 40px;
+}
+
+h1 {
+  color: var(--text);
+  font-size: min(43.75px, 8.5vw);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
+.intro p {
+  margin-top: 18px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.intro h1 + p {
+  margin-top: 16px;
+}
+
+/* Named for screen readers; the site bar already shows the page */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.intro .visually-hidden + p,
+.reading-intro .visually-hidden + p {
+  margin-top: 0;
+}
+
+.portrait {
+  flex: none;
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.sep {
+  margin: 0 8px;
+  color: var(--underline);
+}
+
+.mobile-label {
+  display: none;
+}
+
+/* Papers */
+.papers {
+  margin-top: 48px;
+}
+
+h2 {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 20px;
+}
+
+.paper {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+}
+
+.papers h2 + .paper {
+  margin-top: 12px;
+}
+
+/* The figures are dark-mode versions drawn on the surface colour
+   (images/pcn-dark.svg, images/snr-dark.png), so the card matches them */
+.paper-figure {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  transition: border-color 150ms var(--ease);
+}
+
+.paper-figure:hover {
+  border-color: var(--underline);
+}
+
+.paper-figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  padding: 8px;
+}
+
+.paper h3 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.paper p {
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.paper .authors {
+  margin-top: 8px;
+}
+
+.paper .meta,
+.reading .meta {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.paper .meta + p {
+  margin-top: 10px;
+}
+
+/* Home page pointer to /papers/ */
+.reading-link {
+  margin-top: 40px;
+}
+
+.reading-link p {
+  margin-top: 12px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* /papers/: papers I've read, each with my notes */
+.reading-intro {
+  padding-top: 40px;
+}
+
+.reading-intro p {
+  margin-top: 16px;
+  line-height: 1.6;
+}
+
+.reading-list {
+  margin-top: 48px;
+}
+
+.reading {
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+  /* Clear the page top when jumping to /papers/#id */
+  scroll-margin-top: 24px;
+}
+
+.reading h2 {
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.reading p {
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.reading .authors {
+  margin-top: 8px;
+}
+
+.reading .meta {
+  font-variant-numeric: tabular-nums;
+}
+
+.reading:target h2 a {
+  text-decoration-color: var(--text);
+}
+
+/* My comments: set off by a rule so they read as my voice, not the abstract */
+.reading-notes {
+  margin-top: 14px;
+  padding-left: 16px;
+  border-left: 2px solid var(--border);
+  color: var(--text);
+}
+
+.reading-notes:not(:has(*)) {
+  display: none;
+}
+
+.reading-notes p:first-child {
+  margin-top: 0;
+}
+
+.reading-notes p + p {
+  margin-top: 10px;
+}
+
+/* Computers: the same centred column, with a little more room at the end.
+   The homepage is wider only because it carries a picture beside its text;
+   with nothing beside it, this column stays at reading width */
+@media (min-width: 1024px) {
+  .page {
+    padding-bottom: 72px;
+  }
+}
+
+/* This site's own pages, in a column left of the text on computers, like
+   writing's sidebar; the bar above links the other sites. The bar widens
+   with the page so its crumb lines up with the column. */
+.pages-nav {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .family,
+  .page {
+    max-width: calc(144px + 40px + 840px + 56px);
+  }
+
+  .page {
+    display: grid;
+    grid-template-columns: 144px minmax(0, 840px);
+    column-gap: 40px;
+  }
+
+  .pages-nav {
+    display: block;
+    position: sticky;
+    top: 24px;
+    align-self: start;
+    padding-top: 40px;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .pages-label {
+    margin: 0 0 8px;
+    font-size: 13px;
+    color: var(--muted);
+    opacity: 0.75;
+  }
+
+  .pages-nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pages-nav li + li {
+    margin-top: 4px;
+  }
+
+  .pages-nav a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 150ms var(--ease);
+  }
+
+  .pages-nav a:hover,
+  .pages-nav a[aria-current='page'] {
+    color: var(--text);
+  }
+}
+
+@media (max-width: 640px) {
+  .family-sites {
+    display: none;
+  }
+
+  .family {
+    padding: 16px 28px;
+  }
+
+  .intro,
+  .reading-intro {
+    padding-top: 24px;
+  }
+
+  .portrait {
+    display: none;
+  }
+
+  .desktop-label,
+  .openreview {
+    display: none;
+  }
+
+  .mobile-label {
+    display: inline;
+  }
+
+  .papers {
+    margin-top: 48px;
+  }
+
+  .paper {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .paper-figure {
+    max-width: 240px;
+  }
+}
+
+/* In-page links (the left column, contents lists) glide instead of jumping,
+   unless the reader has asked for less motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Links that are icons (project page, paper): muted, white on hover */
+.meta .icon-link {
+  display: inline-flex;
+  vertical-align: -4px;
+  padding: 2px;
+  margin: -2px;
+  border-radius: 4px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 150ms var(--ease);
+}
+.meta .icon-link + .icon-link {
+  margin-left: 8px;
+}
+.meta .icon-link:hover,
+.meta .icon-link:focus-visible {
+  color: var(--text);
+}
+
+/* Phones: the same 20px side margin on every family subsite */
+@media (max-width: 639px) {
+  .family {
+    padding-inline: 20px;
+  }
+  .page {
+    padding-inline: 20px;
+  }
+}
+
+/* ------------------------------------------------- one text size */
+/* As on the notes, writing and projects sites: one text size per device,
+   14px on phones and 16px from 640px. The bar, the left column, the intro,
+   paper titles, abstracts, notes and dates all read at it; a section's name
+   is a step above (+2px, 600, white). */
+:root {
+  --type-size: 14px;
+}
+@media (min-width: 640px) {
+  :root {
+    --type-size: 16px;
+  }
+}
+body,
+.family,
+.pages-nav,
+.pages-nav .pages-label,
+.intro p,
+.reading-intro p,
+.paper h3,
+.paper p,
+.paper .meta,
+.reading h2,
+.reading p,
+.reading .meta,
+.reading-link p {
+  font-size: var(--type-size);
+}
+/* The left column's label reads like writing's: the text size, muted */
+.pages-nav .pages-label {
+  opacity: 0.75;
+}
+#papers-heading {
+  color: var(--text);
+  font-size: calc(var(--type-size) + 2px);
+  font-weight: 600;
+}
