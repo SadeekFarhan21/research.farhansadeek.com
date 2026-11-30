@@ -52,7 +52,7 @@ const papers = [
           <li>
             <a href={paper.href} target="_blank" rel="noopener">{paper.title}</a>
             <time datetime={paper.date}>{month(paper.date)}</time>
-            <p>{paper.summary}</p>
+            <p class="summary">{paper.summary}</p>
             <p class="authors">
               <strong>Farhan Sadeek</strong>{paper.coauthors && `, ${paper.coauthors}`}
               <span class="sep" aria-hidden="true">·</span>

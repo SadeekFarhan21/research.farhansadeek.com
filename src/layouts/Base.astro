@@ -53,9 +53,13 @@ const url = new URL(Astro.url.pathname, "https://research.farhansadeek.com").hre
         --font-sans: "Quicksand", system-ui, -apple-system, sans-serif;
         --font-mono: "Azeret Mono", "SFMono-Regular", "SF Mono", ui-monospace, monospace;
         --bg: #0a0a0a;
-        --text: #f5f5f5;
-        --muted: #a3a3a3;
-        --underline: #404040;
+        /* Black and white in three steps: white for names and titles,
+           a light grey for the words you read, a dim grey for the details
+           (dates, authors, labels) */
+        --text: #fafafa;
+        --body: #c2c2c2;
+        --muted: #8a8a8a;
+        --underline: #3a3a3a;
         /* The family frame, shared by every farhansadeek.com site: the
            homepage's own page width and side padding */
         --page-max: 1440px;
@@ -79,7 +83,7 @@ const url = new URL(Astro.url.pathname, "https://research.farhansadeek.com").hre
         background: var(--bg);
         color: var(--text);
         font-family: var(--font-sans);
-        font-weight: 550;
+        font-weight: 450;
       }
       ::selection {
         background: rgb(255 255 255 / 0.1);

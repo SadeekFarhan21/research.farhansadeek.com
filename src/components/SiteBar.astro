@@ -57,7 +57,7 @@ const { page } = Astro.props;
 <style>
   .site-bar {
     font-size: var(--type-size);
-    font-weight: 550;
+    font-weight: 450;
     line-height: 20px;
     color: var(--muted);
   }
@@ -99,6 +99,11 @@ const { page } = Astro.props;
   a[aria-current="page"],
   .here {
     color: var(--text);
+  }
+  /* The site you are on, in bold white */
+  a[aria-current="page"],
+  .here {
+    font-weight: 700;
   }
 
   /* Touch screens: a 44px-tall target around the 14px labels */
