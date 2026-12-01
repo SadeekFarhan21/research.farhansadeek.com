@@ -11,11 +11,4 @@ export default defineConfig({
   build: {
     inlineStylesheets: "always",
   },
-  // OpenResearch/ is the OpenResearch app's workspace (git-ignored, large
-  // clones such as TensorFlow): not the site, so the dev server leaves it be
-  vite: {
-    server: {
-      watch: { ignored: ["**/OpenResearch/**"] },
-    },
-  },
 });
