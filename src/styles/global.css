@@ -66,7 +66,7 @@
     padding-bottom: 12px;
     /* The section's rule is the brightest line on the page; the rules
        between entries are fainter, so a section reads as one block */
-    border-bottom: 1px solid var(--navy);
+    border-bottom: 1px solid #3a3a3a;
     color: var(--text);
     font-size: calc(var(--type-size) + 2px);
     font-weight: 700;
