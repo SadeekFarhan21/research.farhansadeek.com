@@ -39,7 +39,8 @@
   }
   .intro a:hover,
   .post-list li > a:hover {
-    text-decoration-color: var(--text);
+    color: var(--accent);
+    text-decoration-color: var(--accent);
   }
 
   /* Links in the intro are bold, so the key words stand out */
@@ -65,7 +66,7 @@
     padding-bottom: 12px;
     /* The section's rule is the brightest line on the page; the rules
        between entries are fainter, so a section reads as one block */
-    border-bottom: 1px solid #3a3a3a;
+    border-bottom: 1px solid var(--navy);
     color: var(--text);
     font-size: calc(var(--type-size) + 2px);
     font-weight: 700;
@@ -94,7 +95,8 @@
   }
   @media (hover: hover) and (pointer: fine) {
     .post-list li:hover > a {
-      text-decoration-color: var(--text);
+      color: var(--accent);
+      text-decoration-color: var(--accent);
     }
     .post-list li:hover time,
     .post-list li:hover .year {

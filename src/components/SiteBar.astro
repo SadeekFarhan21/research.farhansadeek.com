@@ -130,4 +130,9 @@ const { page } = Astro.props;
   :global(html.site-wheel-on) .site-bar-inner {
     padding-block: 0;
   }
+  /* Another site under the pointer lights up in the accent; this one stays
+     white */
+  a:not([aria-current="page"]):hover {
+    color: var(--accent);
+  }
 </style>
