@@ -10,7 +10,7 @@ interface Props {
   /** Named in the bar's crumb after the site */
   page?: string;
   /** The page lit in the pages column; a missing page lights none */
-  current?: "papers" | "reading";
+  current?: "home" | "reading";
 }
 const { title, description, page, current } = Astro.props;
 ---
@@ -37,7 +37,8 @@ const { title, description, page, current } = Astro.props;
   .home > :global(*) {
     grid-column: 1;
   }
-  @media (min-width: 1024px) {
+  /* The two columns from 768px, as projects and writing */
+  @media (min-width: 768px) {
     .home {
       grid-template-columns: 144px minmax(0, 840px);
       column-gap: 40px;

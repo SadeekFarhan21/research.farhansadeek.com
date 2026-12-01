@@ -103,11 +103,10 @@
       color: var(--body);
     }
   }
-  /* A paper's title is the entry's heading, white and bold, so it needs no
-     underline at rest; pointing at the entry brings the underline in */
+  /* A paper's title is the entry's heading: white, bold and underlined in
+     the underline grey at rest, as projects and writing title their entries */
   .post-list li > a {
     font-weight: 700;
-    text-decoration-color: transparent;
   }
   /* The few lines on each entry read in the body grey; the details under
      them stay dim */

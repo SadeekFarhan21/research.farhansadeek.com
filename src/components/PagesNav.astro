@@ -1,13 +1,14 @@
 ---
-// This site's own pages, in a column left of the text on computers, as on
-// notes and writing. On phones site-wheel.js reads [data-site-pages] and
+// This site's own pages, in a column left of the text from 768px, as on
+// projects and writing. On phones site-wheel.js reads [data-site-pages] and
 // makes it the second dial in the bar.
 interface Props {
-  current?: "papers" | "reading";
+  current?: "home" | "reading";
 }
 const { current } = Astro.props;
+// The first page is Home on every family site
 const pages = [
-  { id: "papers", label: "Papers", href: "/" },
+  { id: "home", label: "Home", href: "/" },
   { id: "reading", label: "Reading", href: "/papers/" },
 ];
 ---
@@ -28,15 +29,14 @@ const pages = [
 </nav>
 
 <style>
-  /* Computers only, the same rules as notes' sections column */
+  /* From 768px, the same rules as projects' and writing's sidebar: it
+     scrolls with the page */
   .pages-nav {
     display: none;
   }
-  @media (min-width: 1024px) {
+  @media (min-width: 768px) {
     .pages-nav {
       display: block;
-      position: sticky;
-      top: 24px;
       align-self: start;
       font-size: var(--type-size);
       line-height: 1.6;
