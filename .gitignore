@@ -6,3 +6,7 @@ node_modules/
 .env*
 dist/
 .astro/
+
+# The OpenResearch app's workspace lives here (~/OpenResearch links to it):
+# paper projects and large clones, not part of the website
+OpenResearch/
