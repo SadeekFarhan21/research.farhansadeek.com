@@ -84,6 +84,8 @@
     padding: 1.25rem 0;
     border-bottom: 1px solid #1f1f1f;
     color: var(--muted);
+    /* Titles and dates on writing's line height */
+    line-height: 1.6;
   }
   /* Pointing at an entry lights it: the title's underline and its date */
   .post-list li > a,

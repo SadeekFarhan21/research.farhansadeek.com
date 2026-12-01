@@ -40,7 +40,10 @@ const url = new URL(Astro.url.pathname, "https://research.farhansadeek.com").hre
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0a0a0a" />
     <link rel="canonical" href={url} />
-    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+    <!-- The family icon, the same three files on every farhansadeek.com site -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/quicksand-v37-latin.woff2" as="font" type="font/woff2" crossorigin />
     <Analytics />
     <SpeedInsights />
