@@ -20,6 +20,10 @@
 
   html {
     overflow-x: hidden;
+    /* Always keep the scrollbar's room, as writing does: these pages are
+       short, and without it the column sits half a scrollbar to the right
+       of the other sites' (which scroll) on Macs that show scrollbars */
+    overflow-y: scroll;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
