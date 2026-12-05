@@ -1,0 +1,133 @@
+---
+// Search, as on projects and writing: Pagefind's box and results, in the
+// family's colours. The index is one record per paper and reading entry,
+// built after `astro build` by scripts/search-index.mjs.
+import "@pagefind/default-ui/css/ui.css";
+import Page from "../layouts/Page.astro";
+---
+
+<Page title="Search | Farhan's Research" page="search" current="search">
+  <h1 class="sr-only">Search</h1>
+  <section class="intro search-intro">
+    <p>Search my papers and the papers I've read.</p>
+  </section>
+
+  <div id="pagefind-search" data-bundle-path="/pagefind/"></div>
+</Page>
+
+<script>
+  const root = document.querySelector<HTMLElement>("#pagefind-search");
+  const bundlePath = root?.dataset.bundlePath;
+
+  if (root && bundlePath) {
+    const params = new URLSearchParams(window.location.search);
+    const onIdle = window.requestIdleCallback || ((cb: () => void) => setTimeout(cb, 1));
+
+    onIdle(async () => {
+      // @ts-expect-error: @pagefind/default-ui ships no types
+      const { PagefindUI } = await import("@pagefind/default-ui");
+
+      if (import.meta.env.DEV) {
+        root.insertAdjacentHTML(
+          "beforebegin",
+          `<p class="search-dev-note">Run <code>pnpm build</code> once to search in dev.</p>`,
+        );
+      }
+
+      const search = new PagefindUI({
+        element: "#pagefind-search",
+        bundlePath,
+        showImages: false,
+        showSubResults: false,
+        // Keep the query in the address, so a search can be linked to
+        processTerm(term: string) {
+          params.set("q", term);
+          history.replaceState(history.state, "", `?${params}`);
+          return term;
+        },
+      });
+
+      // Pagefind's input carries only a title; give it an accessible name
+      root.querySelector("input")?.setAttribute("aria-label", "Search papers");
+
+      const query = params.get("q");
+      if (query) search.triggerSearch(query);
+
+      // An emptied box drops ?q= from the address
+      const clearParam = (event: Event) => {
+        const input = root.querySelector<HTMLInputElement>(".pagefind-ui__search-input");
+        if (event.type === "click" || input?.value.trim() === "") {
+          history.replaceState(history.state, "", window.location.pathname);
+        }
+      };
+      root.querySelector(".pagefind-ui__search-input")?.addEventListener("input", clearParam);
+      root.querySelector(".pagefind-ui__search-clear")?.addEventListener("click", clearParam);
+    });
+  }
+</script>
+
+<style is:global>
+  /* writing.farhansadeek.com src/pages/search.astro, in this site's names */
+  #pagefind-search {
+    --pagefind-ui-font: var(--font-sans);
+    --pagefind-ui-text: var(--text);
+    --pagefind-ui-background: #141414;
+    --pagefind-ui-border: #1f1f1f;
+    --pagefind-ui-primary: var(--accent);
+    --pagefind-ui-tag: #141414;
+    --pagefind-ui-border-radius: 0.375rem;
+    --pagefind-ui-border-width: 1px;
+  }
+  #pagefind-search form::before {
+    background-color: var(--muted);
+  }
+  #pagefind-search input {
+    font-weight: 550;
+    color: var(--text);
+    border: 1px solid #1f1f1f;
+  }
+  #pagefind-search input::placeholder {
+    color: var(--muted);
+  }
+  #pagefind-search input:focus-visible {
+    outline: 1px solid var(--muted);
+    outline-offset: 0;
+  }
+  #pagefind-search .pagefind-ui__result-title a {
+    color: var(--text);
+    text-decoration-line: underline;
+    text-decoration-color: var(--underline);
+    text-underline-offset: 3px;
+  }
+  #pagefind-search .pagefind-ui__result-title a:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+  #pagefind-search .pagefind-ui__result-excerpt,
+  #pagefind-search .pagefind-ui__message {
+    color: var(--muted);
+  }
+  #pagefind-search .pagefind-ui__result-excerpt mark {
+    background: none;
+    color: var(--text);
+    font-weight: 650;
+  }
+  #pagefind-search .pagefind-ui__result-title a:focus-visible,
+  #pagefind-search .pagefind-ui__search-clear:focus-visible {
+    outline: 1px solid var(--muted);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+  #pagefind-search .pagefind-ui__result:last-of-type {
+    border-bottom: 0;
+  }
+  /* The box sits 32px under the line, as on projects and writing (two
+     classes, to outweigh .intro's 48px from global.css) */
+  .intro.search-intro {
+    margin-bottom: 32px;
+  }
+  .search-dev-note {
+    margin-bottom: 16px;
+    color: var(--muted);
+  }
+</style>

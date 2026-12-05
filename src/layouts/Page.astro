@@ -10,7 +10,7 @@ interface Props {
   /** Named in the bar's crumb after the site */
   page?: string;
   /** The page lit in the pages column; a missing page lights none */
-  current?: "home" | "reading";
+  current?: "home" | "reading" | "search";
 }
 const { title, description, page, current } = Astro.props;
 ---

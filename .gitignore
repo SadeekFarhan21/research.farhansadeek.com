@@ -6,3 +6,6 @@ node_modules/
 .env*
 dist/
 .astro/
+
+# Search index, built by scripts/search-index.mjs
+public/pagefind

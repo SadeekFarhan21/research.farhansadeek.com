@@ -3,35 +3,8 @@ import Page from "../../layouts/Page.astro";
 
 const file = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 13h6M9 17h6"/></svg>`;
 
-// One entry per paper, newest first. The id becomes the link
-// (/papers/#your-id); notes are one string per paragraph, and an entry with
-// no notes shows none
-const readings: {
-  id: string;
-  title: string;
-  href: string;
-  authors: string;
-  venue: string;
-  notes: string[];
-}[] = [
-  {
-    id: "transformer-circuits",
-    title: "A Mathematical Framework for Transformer Circuits",
-    href: "https://transformer-circuits.pub/2021/framework/index.html",
-    authors: "Nelson Elhage, Neel Nanda, Catherine Olsson, et al.",
-    venue: "Transformer Circuits Thread, 2021",
-    notes: [],
-  },
-  {
-    id: "attention-is-all-you-need",
-    title: "Attention Is All You Need",
-    href: "https://arxiv.org/abs/1706.03762",
-    authors:
-      "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, and Illia Polosukhin",
-    venue: "NeurIPS 2017",
-    notes: [],
-  },
-];
+// The entries live in src/data/papers.js, shared with the search index
+import { readings } from "../../data/papers.js";
 ---
 
 <Page title="Reading | Farhan's Research" page="reading" current="reading">
