@@ -1,0 +1,15 @@
+---
+// Things I want done: agents/to-do.md, rendered on each deploy. The format
+// is in AGENTS.md.
+import Page from "../layouts/Page.astro";
+import AgentBoard from "../components/AgentBoard.astro";
+import * as board from "../../agents/to-do.md";
+---
+
+<Page title="To-do | Farhan's Research" page="to-do" current="to-do">
+  <h1 class="sr-only">To-do</h1>
+  <header class="intro">
+    <p>Things I want done here, open first.</p>
+  </header>
+  <AgentBoard raw={board.rawContent()} file="agents/to-do.md"><board.Content /></AgentBoard>
+</Page>
