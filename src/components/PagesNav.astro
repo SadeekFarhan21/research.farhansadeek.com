@@ -3,13 +3,14 @@
 // projects and writing. On phones site-wheel.js reads [data-site-pages] and
 // makes it the second dial in the bar.
 interface Props {
-  current?: "home" | "reading" | "new" | "to-do" | "search";
+  current?: "home" | "reading" | "ideas" | "new" | "to-do" | "search";
 }
 const { current } = Astro.props;
 // The first page is Home and the last Search, as on projects and writing
 const pages = [
   { id: "home", label: "Home", href: "/" },
   { id: "reading", label: "Reading", href: "/papers/" },
+  { id: "ideas", label: "Ideas", href: "/ideas/" },
   { id: "new", label: "New", href: "/new/" },
   { id: "to-do", label: "To-do", href: "/to-do/" },
   { id: "search", label: "Search", href: "/search/" },

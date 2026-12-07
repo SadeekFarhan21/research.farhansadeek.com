@@ -1,15 +1,13 @@
 ---
-// What my agents made, found or changed: agents/new.md, rendered on each
-// deploy. The format is in AGENTS.md.
+// Add an idea; it shows up on /ideas. See AGENTS.md.
 import Page from "../layouts/Page.astro";
-import AgentBoard from "../components/AgentBoard.astro";
-import * as board from "../../agents/new.md";
+import IdeaForm from "../components/IdeaForm.astro";
 ---
 
-<Page title="New | Farhan's Research" page="new" current="new">
-  <h1 class="sr-only">New</h1>
+<Page title="New idea | Farhan's Research" page="new" current="new">
+  <h1 class="sr-only">New idea</h1>
   <header class="intro">
-    <p>What my agents made, found or changed, newest first.</p>
+    <p>Add an idea. It shows up on <a href="/ideas/">Ideas</a>.</p>
   </header>
-  <AgentBoard raw={board.rawContent()} file="agents/new.md"><board.Content /></AgentBoard>
+  <IdeaForm site="research" />
 </Page>
