@@ -9,3 +9,4 @@ dist/
 
 # Search index, built by scripts/search-index.mjs
 public/pagefind
+!.env.example
